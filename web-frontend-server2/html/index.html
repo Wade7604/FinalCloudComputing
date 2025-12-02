@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MyMiniCloud Blog - Server 2</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header {
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      header::before {
+        content: "🌐";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        top: -30px;
+        right: -30px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      header h1 {
+        font-size: 3em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .server-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 25px;
+        margin-top: 10px;
+        font-weight: 600;
+        backdrop-filter: blur(10px);
+      }
+
+      .subtitle {
+        font-size: 1.2em;
+        opacity: 0.95;
+        margin-top: 15px;
+      }
+
+      .content {
+        padding: 50px 40px;
+      }
+
+      .intro {
+        text-align: center;
+        margin-bottom: 50px;
+        color: #555;
+      }
+
+      .intro h2 {
+        color: #2c3e50;
+        font-size: 2.5em;
+        margin-bottom: 15px;
+      }
+
+      .intro p {
+        font-size: 1.2em;
+        max-width: 800px;
+        margin: 0 auto;
+        line-height: 1.8;
+      }
+
+      .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      .blog-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+      }
+
+      .blog-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        border-color: #3498db;
+      }
+
+      .blog-card-header {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5em;
+        color: white;
+      }
+
+      .blog-card-header.docker {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+      }
+
+      .blog-card-header.kubernetes {
+        background: linear-gradient(135deg, #326ce5 0%, #2196f3 100%);
+      }
+
+      .blog-card-header.aws {
+        background: linear-gradient(135deg, #ff9900 0%, #ff6b00 100%);
+      }
+
+      .blog-card-body {
+        padding: 30px;
+      }
+
+      .blog-card-body h3 {
+        color: #2c3e50;
+        font-size: 1.8em;
+        margin-bottom: 15px;
+      }
+
+      .blog-card-body p {
+        color: #666;
+        font-size: 1.05em;
+        line-height: 1.7;
+        margin-bottom: 20px;
+      }
+
+      .blog-meta {
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+        font-size: 0.9em;
+        color: #888;
+      }
+
+      .blog-meta span {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .blog-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .tag {
+        background: #e3f2fd;
+        color: #1976d2;
+        padding: 5px 12px;
+        border-radius: 15px;
+        font-size: 0.85em;
+        font-weight: 600;
+      }
+
+      .read-more {
+        display: inline-block;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 25px;
+        text-decoration: none;
+        transition: all 0.3s;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+      }
+
+      .read-more:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 30px;
+        font-size: 0.95em;
+      }
+
+      footer p {
+        margin: 5px 0;
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2em;
+        }
+
+        .blog-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .content {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🚀 MyMiniCloud Blog 2</h1>
+        <div class="server-badge">📡 Web Server 2</div>
+        <p class="subtitle">Khám phá thế giới Cloud Computing & DevOps</p>
+      </header>
+
+      <div class="content">
+        <div class="intro">
+          <h2>Chào mừng đến với Blog của chúng tôi! 👋</h2>
+          <p>
+            Nơi chia sẻ kiến thức về Docker, Kubernetes, AWS và các công nghệ
+            Cloud Computing hiện đại. Hãy cùng khám phá những bài viết chất
+            lượng dưới đây!
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <!-- Blog 1: Docker -->
+          <div class="blog-card">
+            <div class="blog-card-header docker">🐳</div>
+            <div class="blog-card-body">
+              <h3>Docker & Container Technology</h3>
+              <div class="blog-meta">
+                <span>📅 25/10/2025</span>
+                <span>💬 5 phút đọc</span>
+              </div>
+              <div class="blog-tags">
+                <span class="tag">Docker</span>
+                <span class="tag">Container</span>
+                <span class="tag">DevOps</span>
+              </div>
+              <p>
+                Tìm hiểu về Docker - nền tảng container hóa phổ biến nhất hiện
+                nay. Khám phá cách Docker giúp đóng gói và triển khai ứng dụng
+                một cách nhất quán trên mọi môi trường.
+              </p>
+              <a href="blog/blog1.html" class="read-more">Đọc thêm →</a>
+            </div>
+          </div>
+
+          <!-- Blog 2: Kubernetes -->
+          <div class="blog-card">
+            <div class="blog-card-header kubernetes">☸</div>
+            <div class="blog-card-body">
+              <h3>Kubernetes - Orchestration Platform</h3>
+              <div class="blog-meta">
+                <span>📅 24/10/2025</span>
+                <span>💬 8 phút đọc</span>
+              </div>
+              <div class="blog-tags">
+                <span class="tag">Kubernetes</span>
+                <span class="tag">K8s</span>
+                <span class="tag">Orchestration</span>
+              </div>
+              <p>
+                Kubernetes (K8s) - nền tảng orchestration container mạnh mẽ
+                nhất. Tự động hóa triển khai, mở rộng và quản lý ứng dụng
+                container ở quy mô lớn.
+              </p>
+              <a href="blog/blog2.html" class="read-more">Đọc thêm →</a>
+            </div>
+          </div>
+
+          <!-- Blog 3: AWS -->
+          <div class="blog-card">
+            <div class="blog-card-header aws">☁️</div>
+            <div class="blog-card-body">
+              <h3>Cloud Computing & AWS Overview</h3>
+              <div class="blog-meta">
+                <span>📅 23/10/2025</span>
+                <span>💬 10 phút đọc</span>
+              </div>
+              <div class="blog-tags">
+                <span class="tag">AWS</span>
+                <span class="tag">Cloud Computing</span>
+                <span class="tag">IaaS/PaaS/SaaS</span>
+              </div>
+              <p>
+                Amazon Web Services - nền tảng cloud computing hàng đầu thế
+                giới. Khám phá các dịch vụ AWS phổ biến và cách áp dụng vào dự
+                án thực tế.
+              </p>
+              <a href="blog/blog3.html" class="read-more">Đọc thêm →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <p>© 2025 MyMiniCloud Blog | Made with ❤️ for Learning</p>
+        <p>Served from: <strong>web-frontend-server (Server 1)</strong></p>
+      </footer>
+    </div>
+  </body>
+</html>

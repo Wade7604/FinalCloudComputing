@@ -1,0 +1,25 @@
+$TTL 1H
+@       IN      SOA     ns.cloud.local. admin.cloud.local. (
+                        2025102502  ; Serial (tăng lên khi có thay đổi)
+                        1H          ; Refresh
+                        15M         ; Retry
+                        1W          ; Expire
+                        1H )        ; Minimum TTL
+
+; Name Servers
+        IN      NS      ns.cloud.local.
+
+; A Records (chỉ dùng tên ngắn, không cần FQDN)
+ns                      IN      A       127.0.0.1
+web-frontend-server     IN      A       10.10.10.10
+app-backend             IN      A       10.10.10.20
+minio                   IN      A       10.10.10.30
+keycloak                IN      A       10.10.10.40
+grafana                 IN      A       10.10.10.50
+prometheus              IN      A       10.10.10.60
+
+; CNAME aliases
+web                     IN      CNAME   web-frontend-server
+api                     IN      CNAME   app-backend
+storage                 IN      CNAME   minio
+auth                    IN      CNAME   keycloak

@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Docker & Container Technology - MyMiniCloud Blog</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        line-height: 1.7;
+        min-height: 100vh;
+        padding: 20px 0;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header {
+        background: white;
+        color: #2c3e50;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid #3498db;
+      }
+
+      header::before {
+        content: "🐳";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        top: -30px;
+        right: -30px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      header h1 {
+        font-size: 2.8em;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+        text-shadow: none;
+        background: linear-gradient(135deg, #2196f3 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .meta {
+        font-size: 1em;
+        opacity: 0.8;
+        margin-top: 15px;
+        position: relative;
+        z-index: 1;
+        color: #666;
+      }
+
+      .meta span {
+        display: inline-block;
+        margin: 5px 10px;
+        padding: 5px 15px;
+        background: #f0f0f0;
+        border-radius: 20px;
+        color: #555;
+      }
+
+      .nav {
+        background: #34495e;
+        padding: 15px 40px;
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s;
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav a:hover {
+        background: #3498db;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+      }
+
+      .content {
+        padding: 50px 40px;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin: 40px 0 20px 0;
+        font-size: 2em;
+        border-left: 5px solid #3498db;
+        padding-left: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 20px;
+        font-size: 1.1em;
+      }
+
+      strong {
+        color: #2c3e50;
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border-left: 5px solid #2196f3;
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(33, 150, 243, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .highlight-box:hover {
+        transform: translateX(5px);
+      }
+
+      .code-block {
+        background: #263238;
+        color: #aed581;
+        padding: 25px;
+        border-radius: 12px;
+        overflow-x: auto;
+        margin: 25px 0;
+        font-family: "Monaco", "Courier New", monospace;
+        font-size: 0.95em;
+        line-height: 1.6;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+
+      .code-block::before {
+        content: "< / >";
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.8em;
+      }
+
+      ul {
+        margin: 20px 0 20px 40px;
+        color: #555;
+      }
+
+      ul li {
+        margin-bottom: 12px;
+        padding-left: 10px;
+        position: relative;
+      }
+
+      ul li::marker {
+        color: #3498db;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(33, 150, 243, 0.2);
+        border-color: #3498db;
+      }
+
+      .card h3 {
+        color: #2196f3;
+        margin-bottom: 10px;
+        font-size: 1.3em;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 40px;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+      }
+
+      footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 30px;
+        font-size: 0.95em;
+      }
+
+      .docker-animation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin: 30px 0;
+        padding: 30px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e3f2fd 100%);
+        border-radius: 15px;
+      }
+
+      .container-box {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2em;
+        animation: pulse 2s ease-in-out infinite;
+        box-shadow: 0 8px 20px rgba(52, 152, 219, 0.3);
+      }
+
+      .container-box:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .container-box:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2em;
+        }
+
+        .content {
+          padding: 30px 20px;
+        }
+
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .docker-animation {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🐳 Docker & Container Technology</h1>
+        <div class="meta">
+          <span>📅 25/10/2025</span>
+          <span>👤 Admin</span>
+          <span>💬 5 phút đọc</span>
+          <span>🏷️ Docker, Container, DevOps</span>
+        </div>
+      </header>
+
+      <nav class="nav">
+        <a href="../index.html">⬅️ Quay lại Blog</a>
+      </nav>
+
+      <div class="content">
+        <div class="hero-image">
+          <img
+            src="https://www.stackhero.io/assets/src/images/servicesLogos/openGraphVersions/docker.png?d87f4381"
+            alt="Docker Logo"
+          />
+        </div>
+
+        <h2>🎯 Docker là gì?</h2>
+        <p>
+          <strong>Docker</strong> là một nền tảng mã nguồn mở cho phép bạn đóng
+          gói, phân phối và chạy ứng dụng trong các môi trường độc lập gọi là
+          <strong>container</strong>. Container giúp đảm bảo ứng dụng của bạn
+          chạy nhất quán trên mọi môi trường, từ máy local của developer đến
+          server production.
+        </p>
+
+        <div class="highlight-box">
+          <strong>💡 Ý tưởng chính:</strong> "Build once, run anywhere" - Xây
+          dựng một lần, chạy ở mọi nơi. Docker giải quyết vấn đề kinh điển: "It
+          works on my machine!" (Nó chạy được trên máy tôi mà!)
+        </div>
+
+        <div class="docker-animation">
+          <div class="container-box">📦</div>
+          <div class="container-box">📦</div>
+          <div class="container-box">📦</div>
+        </div>
+
+        <h2>🔑 Các khái niệm cơ bản</h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>📦 Container</h3>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ Instance chạy của Docker image</li>
+              <li>✓ Chứa toàn bộ môi trường runtime</li>
+              <li>✓ Nhẹ và khởi động nhanh</li>
+              <li>✓ Được cô lập hoàn toàn</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>🖼️ Image</h3>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ Template chỉ đọc</li>
+              <li>✓ Chứa filesystem và metadata</li>
+              <li>✓ Build từ Dockerfile</li>
+              <li>✓ Chia sẻ qua Registry</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📄 Dockerfile</h3>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ File text định nghĩa image</li>
+              <li>✓ Chứa các lệnh build</li>
+              <li>✓ Tự động hóa quá trình</li>
+              <li>✓ Infrastructure as Code</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>📝 Ví dụ thực tế</h2>
+        <p>Tạo một web server Nginx đơn giản:</p>
+
+        <div class="code-block">
+          # Dockerfile FROM nginx:alpine COPY index.html /usr/share/nginx/html/
+          EXPOSE 80 CMD ["nginx", "-g", "daemon off;"]
+        </div>
+
+        <p>Build và chạy container:</p>
+
+        <div class="code-block">
+          # Build image docker build -t my-nginx . # Chạy container docker run
+          -d -p 8080:80 my-nginx # Kiểm tra curl http://localhost:8080
+        </div>
+
+        <h2>✨ Ưu điểm của Docker</h2>
+        <ul>
+          <li>
+            <strong>🚀 Portability:</strong> Chạy nhất quán trên mọi môi trường
+          </li>
+          <li>
+            <strong>⚡ Lightweight:</strong> Nhẹ hơn VM, khởi động trong vài
+            giây
+          </li>
+          <li><strong>📈 Scalability:</strong> Dễ dàng scale horizontal</li>
+          <li>
+            <strong>🔄 Version Control:</strong> Quản lý infrastructure as code
+          </li>
+          <li>
+            <strong>🔒 Isolation:</strong> Cô lập ứng dụng, tránh xung đột
+          </li>
+          <li><strong>💰 Efficiency:</strong> Tận dụng tối ưu tài nguyên</li>
+        </ul>
+
+        <h2>🚀 Use Cases phổ biến</h2>
+        <ul>
+          <li>
+            <strong>Microservices Architecture:</strong> Mỗi service chạy trong
+            container riêng
+          </li>
+          <li><strong>CI/CD Pipeline:</strong> Tự động build, test, deploy</li>
+          <li>
+            <strong>Development Environment:</strong> Setup môi trường dev nhanh
+            chóng
+          </li>
+          <li>
+            <strong>Cloud Migration:</strong> Dễ dàng chuyển ứng dụng lên cloud
+          </li>
+          <li>
+            <strong>Testing:</strong> Tạo môi trường test độc lập, sạch sẽ
+          </li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>🎓 Kết luận:</strong> Docker đã trở thành công cụ không thể
+          thiếu trong DevOps và Cloud Computing. Việc nắm vững Docker sẽ giúp
+          bạn trở thành một developer hoặc DevOps engineer hiện đại và chuyên
+          nghiệp.
+        </div>
+
+        <h2>📚 Tài liệu tham khảo</h2>
+        <ul>
+          <li>
+            Docker Official Documentation:
+            <a
+              href="https://docs.docker.com"
+              target="_blank"
+              style="color: #3498db"
+              >docs.docker.com</a
+            >
+          </li>
+          <li>
+            Docker Hub:
+            <a
+              href="https://hub.docker.com"
+              target="_blank"
+              style="color: #3498db"
+              >hub.docker.com</a
+            >
+          </li>
+          <li>
+            Play with Docker:
+            <a
+              href="https://labs.play-with-docker.com"
+              target="_blank"
+              style="color: #3498db"
+              >labs.play-with-docker.com</a
+            >
+          </li>
+        </ul>
+
+        <a href="../index.html" class="back-link"
+          >⬅️ Quay lại danh sách bài viết</a
+        >
+      </div>
+
+      <footer>
+        <p>© 2025 MyMiniCloud Blog | Made with ❤️ for Learning</p>
+      </footer>
+    </div>
+  </body>
+</html>

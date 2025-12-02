@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Computing & AWS Overview - MyMiniCloud Blog</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        line-height: 1.7;
+        min-height: 100vh;
+        padding: 20px 0;
+      }
+
+      .container {
+        max-width: 1000px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.98);
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        overflow: hidden;
+        animation: fadeIn 0.8s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      header {
+        background: white;
+        color: #2c3e50;
+        padding: 60px 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 3px solid #ff9900;
+      }
+
+      header::before {
+        content: "☁️";
+        position: absolute;
+        font-size: 200px;
+        opacity: 0.1;
+        top: -30px;
+        right: -30px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-20px);
+        }
+      }
+
+      header h1 {
+        font-size: 2.8em;
+        margin-bottom: 15px;
+        position: relative;
+        z-index: 1;
+        text-shadow: none;
+        background: linear-gradient(135deg, #ff9900 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .meta {
+        font-size: 1em;
+        opacity: 0.8;
+        margin-top: 15px;
+        position: relative;
+        z-index: 1;
+        color: #666;
+      }
+
+      .meta span {
+        display: inline-block;
+        margin: 5px 10px;
+        padding: 5px 15px;
+        background: #f0f0f0;
+        border-radius: 20px;
+        color: #555;
+      }
+
+      .nav {
+        background: #34495e;
+        padding: 15px 40px;
+        display: flex;
+        gap: 15px;
+      }
+
+      .nav a {
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: all 0.3s;
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .nav a:hover {
+        background: #ff9900;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 153, 0, 0.4);
+      }
+
+      .content {
+        padding: 50px 40px;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 300px;
+        background: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 40px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .hero-image img {
+        max-width: 70%;
+        max-height: 70%;
+        object-fit: contain;
+      }
+
+      h2 {
+        color: #2c3e50;
+        margin: 40px 0 20px 0;
+        font-size: 2em;
+        border-left: 5px solid #ff9900;
+        padding-left: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideIn 0.5s ease-out;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      p {
+        color: #555;
+        margin-bottom: 20px;
+        font-size: 1.1em;
+      }
+
+      strong {
+        color: #2c3e50;
+      }
+
+      .highlight-box {
+        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+        border-left: 5px solid #ff9900;
+        padding: 25px;
+        margin: 30px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(255, 153, 0, 0.1);
+        transition: transform 0.3s;
+      }
+
+      .highlight-box:hover {
+        transform: translateX(5px);
+      }
+
+      .code-block {
+        background: #263238;
+        color: #aed581;
+        padding: 25px;
+        border-radius: 12px;
+        overflow-x: auto;
+        margin: 25px 0;
+        font-family: "Monaco", "Courier New", monospace;
+        font-size: 0.95em;
+        line-height: 1.6;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        position: relative;
+      }
+
+      .code-block::before {
+        content: "< / >";
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 0.8em;
+      }
+
+      ul {
+        margin: 20px 0 20px 40px;
+        color: #555;
+      }
+
+      ul li {
+        margin-bottom: 12px;
+        padding-left: 10px;
+        position: relative;
+      }
+
+      ul li::marker {
+        color: #ff9900;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s;
+        border: 2px solid transparent;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(255, 153, 0, 0.2);
+        border-color: #ff9900;
+      }
+
+      .card h3 {
+        color: #ff9900;
+        margin-bottom: 10px;
+        font-size: 1.3em;
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 40px;
+        background: linear-gradient(135deg, #ff9900 0%, #ff6b00 100%);
+        color: white;
+        padding: 15px 30px;
+        border-radius: 50px;
+        text-decoration: none;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(255, 153, 0, 0.3);
+        font-weight: 600;
+      }
+
+      .back-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 153, 0, 0.4);
+      }
+
+      footer {
+        background: #2c3e50;
+        color: white;
+        text-align: center;
+        padding: 30px;
+        font-size: 0.95em;
+      }
+
+      .cloud-animation {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin: 30px 0;
+        padding: 30px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #fff3e0 100%);
+        border-radius: 15px;
+      }
+
+      .service-box {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ff9900 0%, #ff6b00 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2em;
+        animation: pulse 2s ease-in-out infinite;
+        box-shadow: 0 8px 20px rgba(255, 153, 0, 0.3);
+      }
+
+      .service-box:nth-child(2) {
+        animation-delay: 0.3s;
+      }
+
+      .service-box:nth-child(3) {
+        animation-delay: 0.6s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.1);
+        }
+      }
+
+      @media (max-width: 768px) {
+        header h1 {
+          font-size: 2em;
+        }
+
+        .content {
+          padding: 30px 20px;
+        }
+
+        .card-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .cloud-animation {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>☁️ Cloud Computing & AWS Overview</h1>
+        <div class="meta">
+          <span>📅 23/10/2025</span>
+          <span>👤 Admin</span>
+          <span>💬 10 phút đọc</span>
+          <span>🏷️ AWS, Cloud Computing, DevOps</span>
+        </div>
+      </header>
+
+      <nav class="nav">
+        <a href="../index.html">⬅️ Quay lại Blog</a>
+      </nav>
+
+      <div class="content">
+        <div class="hero-image">
+          <img
+            src="https://unqork.com/wp-content/uploads/2021/05/Amazon_Web_Services-Logo.wine_.png"
+            alt="AWS Logo"
+          />
+        </div>
+
+        <h2>☁️ Cloud Computing là gì?</h2>
+        <p>
+          <strong>Cloud Computing</strong> (Điện toán đám mây) là mô hình cung
+          cấp tài nguyên máy tính (servers, storage, databases, networking,
+          software) qua Internet với mô hình "pay-as-you-go" (trả theo mức sử
+          dụng). Thay vì phải mua và duy trì phần cứng riêng, doanh nghiệp có
+          thể thuê tài nguyên từ nhà cung cấp cloud.
+        </p>
+
+        <div class="highlight-box">
+          <strong>💡 Lợi ích chính:</strong> Giảm chi phí đầu tư ban đầu, tăng
+          tính linh hoạt, scale nhanh chóng, truy cập từ bất kỳ đâu, và chỉ trả
+          tiền cho những gì bạn sử dụng.
+        </div>
+
+        <div class="cloud-animation">
+          <div class="service-box">💻</div>
+          <div class="service-box">💾</div>
+          <div class="service-box">🌐</div>
+        </div>
+
+        <h2>🎯 3 Mô hình Cloud Service</h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>🏗️ IaaS</h3>
+            <strong>Infrastructure as a Service</strong>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ Thuê máy chủ ảo, storage, network</li>
+              <li>✓ Kiểm soát hoàn toàn hạ tầng</li>
+              <li>✓ Ví dụ: AWS EC2, Google Compute Engine</li>
+              <li>✓ Phù hợp: Dev/Test, hosting websites</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>⚙️ PaaS</h3>
+            <strong>Platform as a Service</strong>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ Nền tảng để deploy ứng dụng</li>
+              <li>✓ Không cần quản lý infrastructure</li>
+              <li>✓ Ví dụ: AWS Elastic Beanstalk, Heroku</li>
+              <li>✓ Phù hợp: Web apps, API services</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>📦 SaaS</h3>
+            <strong>Software as a Service</strong>
+            <ul style="margin-left: 0; list-style: none">
+              <li>✓ Phần mềm sẵn sàng sử dụng</li>
+              <li>✓ Truy cập qua web browser</li>
+              <li>✓ Ví dụ: Gmail, Salesforce, Office 365</li>
+              <li>✓ Phù hợp: Email, CRM, collaboration</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2>🚀 Amazon Web Services (AWS)</h2>
+        <p>
+          <strong>AWS</strong> là nền tảng cloud computing toàn diện và được sử
+          dụng rộng rãi nhất thế giới, được Amazon ra mắt năm 2006. AWS cung cấp
+          hơn <strong>200 dịch vụ</strong> từ data centers trên toàn cầu, phục
+          vụ hàng triệu khách hàng từ startup đến doanh nghiệp Fortune 500.
+        </p>
+
+        <h2>🔧 Các dịch vụ AWS phổ biến</h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>🖥️ EC2</h3>
+            <strong>Elastic Compute Cloud</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Máy chủ ảo có thể scale, chạy ứng dụng trên Linux hoặc Windows.
+              Linh hoạt chọn CPU, RAM, storage.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>💾 S3</h3>
+            <strong>Simple Storage Service</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Lưu trữ object storage không giới hạn. Lưu trữ file, backup,
+              static websites, big data.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🗄️ RDS</h3>
+            <strong>Relational Database Service</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Quản lý database tự động: MySQL, PostgreSQL, Oracle, SQL Server,
+              MariaDB.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>⚡ Lambda</h3>
+            <strong>Serverless Computing</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Chạy code không cần quản lý server. Trả tiền theo số lần thực thi
+              và thời gian chạy.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🌐 CloudFront</h3>
+            <strong>Content Delivery Network</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              CDN global, phân phối nội dung với độ trễ thấp. Cache static và
+              dynamic content.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🔐 IAM</h3>
+            <strong>Identity & Access Management</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Quản lý users, roles, permissions. Bảo mật truy cập vào AWS
+              resources.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>📊 CloudWatch</h3>
+            <strong>Monitoring & Logging</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              Theo dõi metrics, logs, set alarms. Monitor performance và
+              troubleshoot issues.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🐳 ECS/EKS</h3>
+            <strong>Container Services</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              ECS: AWS container orchestration. EKS: Managed Kubernetes service
+              trên AWS.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>🔄 Route 53</h3>
+            <strong>DNS Service</strong>
+            <p style="font-size: 0.95em; margin-top: 10px">
+              DNS web service có độ tin cậy cao. Domain registration, DNS
+              routing, health checking.
+            </p>
+          </div>
+        </div>
+
+        <h2>📝 Ví dụ: Deploy Web App trên AWS</h2>
+
+        <div class="code-block">
+          # 1. Launch EC2 Instance aws ec2 run-instances \ --image-id
+          ami-0c55b159cbfafe1f0 \ --instance-type t2.micro \ --key-name
+          my-key-pair \ --security-groups my-sg # 2. Upload static files to S3
+          aws s3 cp ./dist s3://my-bucket/ --recursive # 3. Create RDS database
+          aws rds create-db-instance \ --db-instance-identifier mydb \
+          --db-instance-class db.t2.micro \ --engine mysql \ --master-username
+          admin \ --master-user-password mypassword # 4. Deploy Lambda function
+          aws lambda create-function \ --function-name my-function \ --runtime
+          nodejs18.x \ --handler index.handler \ --zip-file fileb://function.zip
+        </div>
+
+        <h2>✨ Lợi ích của AWS</h2>
+        <ul>
+          <li>
+            <strong>🌍 Global Infrastructure:</strong> 30+ regions, 90+
+            availability zones trên toàn cầu
+          </li>
+          <li>
+            <strong>🔒 Security:</strong> Bảo mật đạt chuẩn quốc tế, compliance
+            certifications
+          </li>
+          <li>
+            <strong>💰 Cost-Effective:</strong> Pay-as-you-go, Reserved
+            Instances, Spot Instances
+          </li>
+          <li>
+            <strong>📈 Scalability:</strong> Auto-scaling tự động tăng/giảm
+            resources
+          </li>
+          <li>
+            <strong>🛠️ Rich Ecosystem:</strong> 200+ services cho mọi use case
+          </li>
+          <li>
+            <strong>⚡ Performance:</strong> Low latency, high availability
+          </li>
+          <li>
+            <strong>🔄 Innovation:</strong> Liên tục cập nhật tính năng mới
+          </li>
+        </ul>
+
+        <h2>🎓 AWS Pricing Models</h2>
+        <ul>
+          <li>
+            <strong>On-Demand:</strong> Trả theo giờ/giây, không cam kết dài hạn
+          </li>
+          <li>
+            <strong>Reserved Instances:</strong> Cam kết 1-3 năm, tiết kiệm
+            30-70%
+          </li>
+          <li>
+            <strong>Spot Instances:</strong> Đấu giá capacity dư, tiết kiệm đến
+            90%
+          </li>
+          <li>
+            <strong>Savings Plans:</strong> Cam kết chi tiêu, linh hoạt hơn RI
+          </li>
+        </ul>
+
+        <h2>🚀 Use Cases thực tế</h2>
+        <ul>
+          <li>
+            <strong>Web Hosting:</strong> Host websites, web apps với EC2 + S3 +
+            CloudFront
+          </li>
+          <li>
+            <strong>Data Backup:</strong> Backup dữ liệu lên S3, Glacier cho
+            long-term storage
+          </li>
+          <li>
+            <strong>Big Data Analytics:</strong> Process data với EMR, Athena,
+            Redshift
+          </li>
+          <li>
+            <strong>Machine Learning:</strong> Train models với SageMaker,
+            deploy AI apps
+          </li>
+          <li>
+            <strong>IoT Applications:</strong> Connect và manage IoT devices với
+            AWS IoT
+          </li>
+          <li>
+            <strong>Disaster Recovery:</strong> Backup và failover với
+            multi-region setup
+          </li>
+        </ul>
+
+        <div class="highlight-box">
+          <strong>🎓 Kết luận:</strong> AWS đã trở thành nền tảng cloud
+          computing hàng đầu thế giới với thị phần 32%. Việc học AWS không chỉ
+          mở ra cơ hội nghề nghiệp mà còn giúp bạn hiểu sâu về cloud computing,
+          một trong những kỹ năng quan trọng nhất trong kỷ nguyên số.
+        </div>
+
+        <h2>📊 So sánh AWS với các Cloud Providers khác</h2>
+        <ul>
+          <li>
+            <strong>AWS:</strong> Leader, nhiều services nhất, ecosystem lớn
+            nhất
+          </li>
+          <li>
+            <strong>Microsoft Azure:</strong> Tích hợp tốt với Windows/.NET,
+            hybrid cloud
+          </li>
+          <li>
+            <strong>Google Cloud Platform:</strong> Mạnh về AI/ML, big data,
+            Kubernetes
+          </li>
+          <li>
+            <strong>Alibaba Cloud:</strong> Dẫn đầu thị trường Châu Á, giá cạnh
+            tranh
+          </li>
+        </ul>
+
+        <h2>📚 Tài liệu tham khảo</h2>
+        <ul>
+          <li>
+            AWS Official Documentation:
+            <a
+              href="https://docs.aws.amazon.com"
+              target="_blank"
+              style="color: #ff9900"
+              >docs.aws.amazon.com</a
+            >
+          </li>
+          <li>
+            AWS Free Tier:
+            <a
+              href="https://aws.amazon.com/free"
+              target="_blank"
+              style="color: #ff9900"
+              >aws.amazon.com/free</a
+            >
+          </li>
+          <li>
+            AWS Training:
+            <a
+              href="https://aws.amazon.com/training"
+              target="_blank"
+              style="color: #ff9900"
+              >aws.amazon.com/training</a
+            >
+          </li>
+          <li>
+            AWS Architecture Center:
+            <a
+              href="https://aws.amazon.com/architecture"
+              target="_blank"
+              style="color: #ff9900"
+              >aws.amazon.com/architecture</a
+            >
+          </li>
+        </ul>
+
+        <a href="../index.html" class="back-link"
+          >⬅️ Quay lại danh sách bài viết</a
+        >
+      </div>
+
+      <footer>
+        <p>© 2025 MyMiniCloud Blog | Made with ❤️ for Learning</p>
+      </footer>
+    </div>
+  </body>
+</html>
